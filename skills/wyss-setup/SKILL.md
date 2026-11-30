@@ -5,17 +5,13 @@ description: Check that Wyss Apps is set up in this assistant (Claude or Codex) 
 
 # Setup check
 
-Three checks, each with one fix. Run them in order, say only what failed and how to fix it, and
-end with what the person can do now. Never paste the whole setup guide; the setup page already
-holds it: `https://wigt.med.harvard.edu/tools/claude_access`.
+Run the checks in order, say only what failed and how to fix it, and end with what the person
+can do now. Never paste the whole setup guide; the setup page holds it:
+`https://wigt.med.harvard.edu/tools/claude_access`. In Codex there is no plugin: the fixes are
+in the Codex block on that page (replace the `Bearer` value, restart Codex).
 
-**Which assistant.** These steps name Claude's menus. In **Codex** (the ChatGPT desktop app,
-the Codex command line or the IDE extension) there is no plugin: the connection is one block in
-the Codex settings file (`~/.codex/config.toml`; on Windows `%USERPROFILE%\.codex\config.toml`)
-that the setup page shows under **Codex**, with the token inside it. There, every token fix is
-"create a token on <setup page>, replace the `Bearer` value in that file with it, and restart
-Codex", a missing tool list is "add the Codex block from <setup page> and restart Codex", and
-checks 2 and 3 are skipped (see check 2).
+The connection check stays in this skill, because a broken connection cannot fetch anything
+from Wyss Apps. Everything after it comes from the server.
 
 ## 1. Wyss Apps connection
 
@@ -34,36 +30,8 @@ Call `whoami`.
 
 Stop after a failed check; the person fixes it and asks again.
 
-## 2. Claude in Chrome
+## 2. The rest, from Wyss Apps
 
-Anything in PeopleSoft (costing changes, time off) is read in the person's own Chrome, signed in
-with HarvardKey and Duo, so the Claude in Chrome extension must be installed, signed in, and
-enabled for this chat. If the Claude in Chrome tools (tabs, navigate, read page) are not among your tools, say:
-"Install Claude in Chrome from the Chrome Web Store, sign in to it with the same account as this
-chat, and turn it on for this chat. Then say check again." If they are present, say "Claude in
-Chrome is on." and nothing more. Stop for this only when `whoami` lists the Costing Changes tool.
-In Codex, skip this check and say one line only if they ask about time off or costing changes:
-"Time off and costing changes in PeopleSoft work in Claude only for now."
-
-## 3. Microsoft 365 (optional)
-
-Meeting prep uses the Microsoft 365 connector for the person's calendar. If its calendar
-search is not among your tools, say one line: "For meeting prep, connect Microsoft 365 in
-Claude (Settings, Connectors) with your Harvard account."
-Do not stop for this; everything else works without it.
-
-## Then: what they can do
-
-Three examples, chosen from the tools `whoami` lists, in the person's own domain:
-
-- Everyone: "What is the status of the <sponsor> grant for <faculty>?", "Who works on
-  organ-on-chip?", "Brief me on <faculty> before my 2pm.", "Check my time off."
-- With Costing Changes: "Run the costing changes." (keys every ready request into PeopleSoft and
-  stops at Save for them.)
-- With Sponsored Queues: "Clear the sponsored queue." (shows each waiting grant with a guessed
-  classification and saves what they confirm.)
-- With Involvement: "Who at the Wyss knows about microfluidics?"
-- With financial access: "How much runway does fund 377514 have?", "How much IDC did <faculty>
-  generate this fiscal year?", "Chart sponsored spend by sponsor for FY2026."
-
-Keep the whole answer under ten lines when everything passes.
+When `whoami` answers, call `wyss_guide` with topic `setup` and follow it from its check 2
+(check 1 has just passed; do not call `whoami` again). It has the Claude in Chrome and
+Microsoft 365 checks and the examples of what to ask, fitted to this person's tools.

@@ -3,6 +3,12 @@ name: wyss-timeoff
 description: Check the person's time off - "check my time off", "how much vacation do I have", "what are my absence balances", "how many sick days do I have left", "when does my personal day expire". Opens PeopleSoft in the person's own Chrome (Claude in Chrome), asks them to sign in only if the page asks, opens their absence balances and reports them in the chat. Also the quick test that PeopleSoft in the signed-in browser works for this person. Use for any question about someone's own vacation, sick, personal or other leave balance.
 ---
 
+<!-- Copied from config/wyss_mcp/guides/timeoff.md (the source; edit it there and copy it here).
+     Time off needs no Wyss Apps call, so it must work off the VPN: the steps stay in the plugin.
+     spec/mcp/guides_spec.rb fails when the two differ. -->
+
+The PeopleSoft script in step 2 is `${CLAUDE_PLUGIN_ROOT}/lib/peoplesoft.js`.
+
 # Time off
 
 The person asks how much time off they have and gets the numbers. They do not need to know
@@ -16,8 +22,8 @@ report. Anyone can run it, with or without costing access.
 ## Before anything (silent when it passes)
 
 This needs Claude with the Wyss Apps plugin and Claude in Chrome (the script it loads ships
-with the plugin). In any other assistant (Codex): "Checking time off works in Claude only for
-now." Stop.
+with the plugin, and the plugin's `wyss-timeoff` skill says where it is). In any other
+assistant (Codex, the Wyss Apps chat): "Checking time off works in Claude only for now." Stop.
 
 1. Claude in Chrome. If its tools (tabs, navigate, find, JavaScript) are not among your tools:
    "Install Claude in Chrome from the Chrome Web Store, sign in to it, and turn it on for this
@@ -31,9 +37,9 @@ now." Stop.
 1. **Open the balances page** in a new tab of this conversation:
    `https://peoplesoft.hrapps.harvard.edu/psc/psprdaws/EMPLOYEE/HRMS/c/HGA_EMPLOYEE_FL.HGA_SS_BAL_FLU.GBL?pts_Portal=EMPLOYEE&pts_PortalHostNode=HRMS&pts_Market=GBL`
    Wait about five seconds.
-2. **Gate.** Read `lib/peoplesoft.js` from the plugin root (`${CLAUDE_PLUGIN_ROOT}/lib/peoplesoft.js`),
-   evaluate the whole file in the tab, then `TIMEOFF.state()`. Its results never carry a URL
-   or a host (Claude in Chrome refuses to return those), only `state`, `page`, `path`, `title`.
+2. **Gate.** Read the plugin's `lib/peoplesoft.js`, evaluate the whole file in the tab, then
+   `TIMEOFF.state()`. Its results never carry a URL or a host (Claude in Chrome refuses to
+   return those), only `state`, `page`, `path`, `title`.
    - `harvardkey` or `duo`: one line, "Sign in to PeopleSoft in that tab (HarvardKey and Duo),
      then say go." Wait, then open the same URL again, load the script again and re-check.
      Never type a password, never touch Duo. (The HarvardKey page sits on a long OAuth URL,
