@@ -1,6 +1,6 @@
 ---
 name: wyss-style
-description: The shared Wyss Institute language and document style for anything written from Wyss Apps data - reports, summaries, emails, slides, tables, dashboards. Use whenever producing a document, report, summary, email or slide about Wyss projects, grants, faculty, funding or finances, or when unsure what a Wyss term means. Covers vocabulary (sponsored vs Wyss projects, PI vs faculty, proposed/anticipated/obligated), how to label amounts and dates, report layout conventions, and the brand colours and typography.
+description: The shared Wyss Institute language and document style for anything written from Wyss Apps data - reports, summaries, emails, slides, tables, dashboards. Use whenever producing a document, report, summary, email or slide about Wyss projects, grants, faculty, funding or finances, or when unsure what a Wyss term means. Covers vocabulary (sponsored vs Wyss projects, PI vs faculty, proposed/anticipated/obligated, budget/actual/remaining/forecast), how to label amounts and dates, report layout conventions, and the brand colours and typography.
 ---
 
 # Wyss style

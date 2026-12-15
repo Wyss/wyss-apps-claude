@@ -19,5 +19,5 @@ Wyss Apps server**, not in this plugin, so they are always current and the same 
 3. Any other failed Wyss Apps call already says the one thing to do (token, VPN, plugin update): repeat
    it and stop. If the Wyss Apps tools are missing altogether, use the `wyss-setup` skill.
 
-For one grant in depth use `sponsored_project_lookup`; for one faculty member's submitted / awarded /
+For one grant in depth use `get_project` with `include: ["all"]`; for one faculty member's submitted / awarded /
 declined record use `faculty_view`.

@@ -1,6 +1,6 @@
 ---
 name: wyss-metrics
-description: The Wyss Apps analytics cheat sheet - how every sponsored-project and Wyss-project metric is defined (submitted, awarded, declined, selected for funding, proposed vs anticipated vs obligated dollars, success rate, time to award, new-money requests, burndown, burn and runway, effort FTE), which tool answers which question, and the classification dimensions (Grand Challenge, platform, funding source, sponsor, fiscal year). Use for any question about faculty performance, grant success, dollars by year, portfolio, pipeline, spend or who is funded on what.
+description: The Wyss Apps analytics cheat sheet - how every sponsored-project and Wyss-project metric is defined (submitted, awarded, declined, selected for funding, proposed vs anticipated vs obligated dollars, budget vs actual vs remaining vs forecast, success rate, time to award, new-money requests, burndown, spend and pace, effort FTE), which tool answers which question, and the classification dimensions (Grand Challenge, platform, funder type, funding pool, sponsor, fiscal year). Use for any question about faculty performance, grant success, dollars by year, portfolio, pipeline, spend or who is funded on what.
 ---
 
 # Wyss metrics

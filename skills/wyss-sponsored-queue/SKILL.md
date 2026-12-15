@@ -1,6 +1,6 @@
 ---
 name: wyss-sponsored-queue
-description: Clear the sponsored queue from chat - "clear the sponsored queue", "review the sponsored queue", "work the sponsored queues", "what is in the pending queue", "classify the new grants", "check the awarded grants", "which grants still need a funding source". Shows the grants waiting on the Sponsored Queues page in a review card with the best guess for each blank already selected (funding source from the sponsor, platform from the faculty member's other projects, the Wyss project the grant belongs to) and the reason; the person fixes what is wrong, clicks Save, and Claude saves those grants. Use for anything about the pending or awarded queue of sponsored projects, or classifying grants.
+description: Clear the sponsored queue from chat - "clear the sponsored queue", "review the sponsored queue", "work the sponsored queues", "what is in the pending queue", "classify the new grants", "check the awarded grants", "which grants still need a funding source or funder type". Shows the grants waiting on the Sponsored Queues page in a review card with the best guess for each blank already selected (funder type from the sponsor, platform from the faculty member's other projects, the Wyss project the grant belongs to) and the reason; the person fixes what is wrong, clicks Save, and Claude saves those grants. Use for anything about the pending or awarded queue of sponsored projects, or classifying grants.
 ---
 
 # Sponsored queue
