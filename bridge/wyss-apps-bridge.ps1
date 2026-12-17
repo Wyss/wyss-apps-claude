@@ -9,7 +9,7 @@
 # call tries the connection 3 times (2s apart) before it says so.
 #   token: $env:WYSS_APPS_TOKEN, then $env:WYSS_APPS_TOKEN_FILE, then $HOME\.wyss-apps\token
 #   url:   $env:WYSS_APPS_URL, then $HOME\.wyss-apps\url, then https://wigt.med.harvard.edu/mcp
-# No token, or a refused one: the Claude access page's "Download token file" saves
+# No token, or a refused one: the AI Assistant page's "Create token file" saves
 # the token as Downloads\wyss-apps-token (under $env:USERPROFILE), and the bridge
 # moves that file into $HOME\.wyss-apps\token and removes it from Downloads, so the
 # first call after the download simply works, with nothing typed. A download older
@@ -31,13 +31,13 @@ try {
 } catch {}
 $Client = "wyss-apps-plugin-bridge-ps/$PluginVersion"
 $DefaultUrl = "https://wigt.med.harvard.edu/mcp"
-$TokenHelp = "Create a token at https://wigt.med.harvard.edu/tools/claude_access, click `"Download token file`" and ask again: the plugin moves the downloaded file into $HOME\.wyss-apps\token by itself (no restart needed; a download older than a day is ignored)."
+$TokenHelp = "Open https://wigt.med.harvard.edu/tools/claude_access, click `"Create token file`" and ask again: the plugin moves the downloaded file into $HOME\.wyss-apps\token by itself (no restart needed; a download older than a day is ignored)."
 $WyssDir = Join-Path $HOME ".wyss-apps"
 $CacheDir = Join-Path $WyssDir "cache"
 $DownloadsDir = Join-Path $(if ($env:USERPROFILE) { $env:USERPROFILE } else { $HOME }) "Downloads"
 $DownloadName = "wyss-apps-token"
 $DownloadMaxAgeHours = 24
-$OfflineHelp = "Wyss Apps is not reachable from this computer right now. Connect to the Wyss VPN (or the Harvard network) and ask again; nothing needs restarting."
+$OfflineHelp = "Wyss Apps is not reachable from this computer right now. Connect to the Wyss VPN (or the Harvard network) and ask again; nothing needs restarting. Already on the VPN? Then Claude is running in the cloud: in the Claude desktop app open Settings, then Capabilities, under Where Claude works turn on Only on this computer, and start a new chat."
 $StatusTool = "wyss_apps_status"
 $StubTools = $false                  # tools/list was answered with the stub: the next good reply asks Claude to reload the list
 $OfflineUntil = [DateTime]::MinValue # after a failed connection, skip the network for 15s except on tool calls

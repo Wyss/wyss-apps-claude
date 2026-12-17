@@ -18,7 +18,7 @@
 #   token: $WYSS_APPS_TOKEN, then the file $WYSS_APPS_TOKEN_FILE, then ~/.wyss-apps/token
 #   url:   $WYSS_APPS_URL, then the file ~/.wyss-apps/url, then https://wigt.med.harvard.edu/mcp
 #
-# No token, or a refused one: the Claude access page's "Download token file"
+# No token, or a refused one: the AI Assistant page's "Create token file"
 # saves the token as ~/Downloads/wyss-apps-token, and the bridge moves that
 # file into ~/.wyss-apps/token (mode 600) and removes it from Downloads, so
 # the first call after the download simply works, with nothing typed. A
@@ -31,12 +31,12 @@ VERSION="$(sed -n 's/.*"version"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' "$P
 [ -n "$VERSION" ] || VERSION="unknown"
 CLIENT="wyss-apps-plugin-bridge/$VERSION"
 DEFAULT_URL="https://wigt.med.harvard.edu/mcp"
-TOKEN_HELP="Create a token at https://wigt.med.harvard.edu/tools/claude_access, click \"Download token file\" and ask again: the plugin moves the downloaded file into ~/.wyss-apps/token by itself (no restart needed; a download older than a day is ignored)."
+TOKEN_HELP="Open https://wigt.med.harvard.edu/tools/claude_access, click \"Create token file\" and ask again: the plugin moves the downloaded file into ~/.wyss-apps/token by itself (no restart needed; a download older than a day is ignored)."
 DOWNLOADS_DIR="$HOME/Downloads"
 DOWNLOAD_NAME="wyss-apps-token"
 DOWNLOAD_MAX_AGE=86400
 CACHE_DIR="$HOME/.wyss-apps/cache"
-OFFLINE_HELP="Wyss Apps is not reachable from this computer right now. Connect to the Wyss VPN (or the Harvard network) and ask again; nothing needs restarting."
+OFFLINE_HELP="Wyss Apps is not reachable from this computer right now. Connect to the Wyss VPN (or the Harvard network) and ask again; nothing needs restarting. Already on the VPN? Then Claude is running in the cloud: in the Claude desktop app open Settings, then Capabilities, under Where Claude works turn on Only on this computer, and start a new chat."
 STATUS_TOOL="wyss_apps_status"
 stub_tools=0   # 1 once tools/list was answered with the stub: the next good reply asks Claude to reload the list
 offline_until=0   # after a failed connection, skip the network for 15s except on tool calls (they always retry)

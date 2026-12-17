@@ -1,6 +1,6 @@
 ---
 name: wyss-projects
-description: Look up Wyss Institute projects (sponsored grants from GMAS and internal Wyss projects), who maintains them, their status, sponsors, timelines and, where the person is allowed, dollar amounts, plus the payroll costing-change queue, through the Wyss Apps MCP server. Use whenever someone asks about a Wyss project, grant, PI, fund number, GMAS id, Director's Fund project, or costing change, or asks what they can see in Wyss Apps.
+description: Look up Wyss Institute projects (sponsored grants from GMAS and internal Wyss projects), who maintains them, their status, sponsors, timelines and, where the person is allowed, dollar amounts, plus the payroll costing-change queue, through the Wyss Apps MCP server. Also changes a sponsored project for people allowed to edit it - "split this grant between Ingber and Walsh", "set the Grand Challenge on the organ chip grant", "add a comment to ...", "turn on the Wyss override", "add an external allocation for the MIT subaward" - previewed, then saved once the person agrees. Use whenever someone asks about or wants to change a Wyss project, grant, PI, fund number, GMAS id, Director's Fund project, or costing change, or asks what they can see in Wyss Apps.
 ---
 
 # Wyss projects, grants, science and people
